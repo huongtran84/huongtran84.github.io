@@ -5,49 +5,166 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coreblink</title>
 <style>
-  :root { color-scheme: light dark; --fg: #1a1a1a; --muted: #666; --bg: #fafafa; --link: #0b57d0; }
-  @media (prefers-color-scheme: dark) { :root { --fg: #eee; --muted: #aaa; --bg: #121212; --link: #8ab4f8; } }
+  :root {
+    color-scheme: light dark;
+    --fg: #1a1a1a;
+    --muted: #666;
+    --bg: #fafafa;
+    --card: #fff;
+    --border: rgba(0, 0, 0, 0.08);
+    --link: #0b57d0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fg: #eee;
+      --muted: #aaa;
+      --bg: #121212;
+      --card: #1b1b1e;
+      --border: rgba(255, 255, 255, 0.1);
+      --link: #8ab4f8;
+    }
+  }
   body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, sans-serif; }
   main { max-width: 640px; margin: 0 auto; padding: 48px 16px; }
   h1 { margin: 0 0 4px; }
   p.lead { margin: 0 0 32px; color: var(--muted); }
-  h2 { font-size: 1.1rem; margin: 28px 0 4px; }
   a { color: var(--link); }
+  .games { display: flex; flex-direction: column; gap: 16px; }
+  .game {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+  }
+  .game img {
+    width: 56px;
+    height: 56px;
+    border-radius: 13px;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+    object-fit: cover;
+    display: block;
+  }
+  .game-info { min-width: 0; }
+  .game h2 { font-size: 1.05rem; line-height: 1.3; margin: 0 0 4px; }
+  .game p { margin: 0; font-size: 0.94rem; color: var(--muted); }
+  .section-title { font-size: 1.1rem; margin: 36px 0 14px; }
+  .more-games {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    gap: 12px;
+  }
+  .more-game {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--fg);
+  }
+  .more-game:hover { border-color: var(--link); }
+  .more-game img {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+    object-fit: cover;
+    display: block;
+  }
+  .more-game-name { display: block; font-weight: 600; font-size: 0.95rem; line-height: 1.25; }
+  .more-game-sub { display: block; font-size: 0.82rem; color: var(--muted); }
   footer { margin-top: 48px; color: var(--muted); font-size: 14px; }
 </style>
 </head>
 <body>
 <main>
   <h1>Coreblink</h1>
-  <p class="lead">Small puzzle and casual games for mobile and the web.</p>
+  <p class="lead">Small puzzle, arcade, and casual games for mobile and the web.</p>
 
-  <h2>Arrow Escape</h2>
-  <p>
-    <a href="https://apps.apple.com/us/app/arrow-escape-daily-puzzle/id6837930657">App Store</a> ·
-    <a href="https://play.google.com/store/apps/details?id=io.github.huongtran84.arrowescape">Google Play</a> ·
-    <a href="https://huongtran.itch.io/arrow-escape">itch.io</a> ·
-    <a href="https://huongtran84.github.io/arrow-escape/privacy-policy.html">Privacy policy</a>
-  </p>
+  <section class="games" aria-label="Featured games">
+    <article class="game">
+      <img src="icons/delivery-from-hell.png" alt="Delivery from Hell icon" width="56" height="56">
+      <div class="game-info">
+        <h2>Delivery from Hell</h2>
+        <p>
+          <a href="https://apps.apple.com/us/app/delivery-from-hell/id6839631211">App Store</a> ·
+          <a href="https://play.google.com/store/apps/details?id=com.shipperdianguc.game">Google Play</a> ·
+          <a href="https://huongtran84.github.io/shipper-dia-nguc-privacy/">Privacy policy</a>
+        </p>
+      </div>
+    </article>
 
-  <h2>Screw Puzzle</h2>
-  <p>
-    <a href="https://play.google.com/store/apps/details?id=com.huongtran84.screwpuzzle">Google Play</a> ·
-    <a href="https://huongtran.itch.io/screw-puzzle">itch.io</a> ·
-    <a href="https://huongtran84.github.io/screw-puzzle/privacy.html">Privacy policy</a>
-  </p>
+    <article class="game">
+      <img src="icons/arrow-escape.png" alt="Arrow Escape icon" width="56" height="56">
+      <div class="game-info">
+        <h2>Arrow Escape</h2>
+        <p>
+          <a href="https://apps.apple.com/us/app/arrow-escape-daily-puzzle/id6837930657">App Store</a> ·
+          <a href="https://play.google.com/store/apps/details?id=io.github.huongtran84.arrowescape">Google Play</a> ·
+          <a href="https://huongtran.itch.io/arrow-escape">itch.io</a> ·
+          <a href="https://huongtran84.github.io/arrow-escape/privacy-policy.html">Privacy policy</a>
+        </p>
+      </div>
+    </article>
 
-  <h2>Conveyor Sort</h2>
-  <p>
-    <a href="https://huongtran.itch.io/conveyor-sort">itch.io</a> ·
-    <a href="https://huongtran84.github.io/conveyor-sort-privacy/">Privacy policy</a>
-  </p>
+    <article class="game">
+      <img src="icons/screw-puzzle.svg" alt="Screw Puzzle icon" width="56" height="56">
+      <div class="game-info">
+        <h2>Screw Puzzle</h2>
+        <p>
+          <a href="https://play.google.com/store/apps/details?id=com.huongtran84.screwpuzzle">Google Play</a> ·
+          <a href="https://huongtran.itch.io/screw-puzzle">itch.io</a> ·
+          <a href="https://huongtran84.github.io/screw-puzzle/privacy.html">Privacy policy</a>
+        </p>
+      </div>
+    </article>
 
-  <h2>More games</h2>
-  <p>
-    <a href="https://huongtran.itch.io/daily-logic">Daily Logic</a> ·
-    <a href="https://huongtran.itch.io/brick-roguelite">Brick Roguelite</a> ·
-    <a href="https://huongtran.itch.io/floodwarden">Floodwarden</a>
-  </p>
+    <article class="game">
+      <img src="icons/conveyor-sort.png" alt="Conveyor Sort icon" width="56" height="56">
+      <div class="game-info">
+        <h2>Conveyor Sort</h2>
+        <p>
+          <a href="https://apps.apple.com/us/app/conveyor-sort/id6841843971">App Store</a> ·
+          <a href="https://huongtran.itch.io/conveyor-sort">itch.io</a> ·
+          <a href="https://huongtran84.github.io/conveyor-sort-privacy/">Privacy policy</a>
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <h2 class="section-title">More games</h2>
+  <div class="more-games">
+    <a class="more-game" href="https://huongtran.itch.io/daily-logic">
+      <img src="icons/daily-logic.png" alt="Daily Logic icon" width="44" height="44">
+      <span>
+        <span class="more-game-name">Daily Logic</span>
+        <span class="more-game-sub">itch.io</span>
+      </span>
+    </a>
+
+    <a class="more-game" href="https://huongtran.itch.io/brick-roguelite">
+      <img src="icons/brick-roguelite.png" alt="Brick Roguelite icon" width="44" height="44">
+      <span>
+        <span class="more-game-name">Brick Roguelite</span>
+        <span class="more-game-sub">itch.io</span>
+      </span>
+    </a>
+
+    <a class="more-game" href="https://huongtran.itch.io/floodwarden">
+      <img src="icons/floodwarden.png" alt="Floodwarden icon" width="44" height="44">
+      <span>
+        <span class="more-game-name">Floodwarden</span>
+        <span class="more-game-sub">itch.io</span>
+      </span>
+    </a>
+  </div>
 
   <footer>
     <p>
